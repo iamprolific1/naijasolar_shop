@@ -1,0 +1,75 @@
+<?php $title = 'Expertly designed solar systems, delivered anywhere in Nigeria'; ?>
+<section class="hero hero-redesign">
+    <div class="hero-shell">
+        <div class="hero-main">
+            <div class="hero-copy">
+                <span class="eyebrow hero-eyebrow"><span aria-hidden="true"></span>POWER WITHOUT COMPROMISE</span>
+                <h1><span>Expertly designed</span><span>solar systems,</span><span class="hero-heading-accent">delivered
+                        anywhere</span><span class="hero-heading-accent">in Nigeria.</span></h1>
+                <p>Naijasolarshop designs reliable solar systems for Nigerian homes and businesses. From consultation to
+                    full installation, we make the transition to clean energy simple and transparent.</p>
+                <div class="hero-actions">
+                    <a class="button button-yellow hero-primary" href="<?= e(url('/shop')) ?>">Shop Solar Packages <span
+                            aria-hidden="true">→</span></a>
+                    <a class="hero-secondary" href="<?= e(url('/contact')) ?>">Talk to an advisor <span
+                            aria-hidden="true">↗</span></a>
+                </div>
+                <div class="hero-metrics" aria-label="NaijaSolarShop service metrics">
+                    <div><strong>23+</strong><span>Systems delivered</span></div>
+                    <div><strong>4 days</strong><span>Average install</span></div>
+                    <div><strong>4.9/5</strong><span>Support rating</span></div>
+                </div>
+            </div>
+            <figure class="hero-visual">
+                <img src="<?= e(asset('image6-cop-DmjOFYnP.jpeg')) ?>"
+                    alt="Solar panels installed across a residential property" fetchpriority="high">
+                <figcaption><span class="hero-visual-mark" aria-hidden="true">↗</span><span>Designed around the way you
+                        use power</span></figcaption>
+            </figure>
+        </div>
+        <div class="hero-value-strip" aria-label="What you can expect from NaijaSolarShop">
+            <article class="hero-value-item">
+                <span class="hero-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                        <circle cx="12" cy="10" r="2.5" />
+                    </svg></span>
+                <div>
+                    <h2>Nationwide delivery</h2>
+                    <p>We deliver and coordinate installs in all 36 states.</p>
+                </div>
+            </article>
+            <article class="hero-value-item">
+                <span class="hero-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                        <path d="M4 19V5m0 14h16M7 15l4-4 3 2 5-6" />
+                        <path d="M16 7h3v3" />
+                    </svg></span>
+                <div>
+                    <h2>Smart sizing</h2>
+                    <p>Right-sized systems based on your actual load profile.</p>
+                </div>
+            </article>
+            <article class="hero-value-item hero-brand-item">
+                <span class="hero-value-icon" aria-hidden="true"><svg viewBox="0 0 24 24">
+                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" />
+                        <path d="m9 12 2 2 4-4" />
+                    </svg></span>
+                <div>
+                    <h2>Trusted brands</h2>
+                    <p>Quality solar equipment from trusted brands and tier-1 partners.</p>
+                    <div class="hero-brand-list" aria-label="Deye, Growatt, Felicity, and other tier-1 partners">
+                        <span>Deye</span><span>Growatt</span><span>Felicity</span><span>Tier-1 partners</span></div>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+<?php require BASE_PATH . '/resources/views/partials/solar-packages.php'; ?>
+<?php require BASE_PATH . '/resources/views/partials/why-naijasolarshop.php'; ?>
+<?php require BASE_PATH . '/resources/views/partials/customer-stories.php'; ?>
+<?php require BASE_PATH . '/resources/views/partials/faq-section.php'; ?>
+<?php require BASE_PATH . '/resources/views/partials/newsletter.php'; ?>
+<!-- <section class="trust-band">
+    <div><strong>Thoughtfully designed</strong><span>Systems sized for real household needs</span></div>
+    <div><strong>Quality components</strong><span>Trusted brands and carefully selected parts</span></div>
+    <div><strong>Here to guide you</strong><span>Talk with our solar support team</span></div>
+</section> -->

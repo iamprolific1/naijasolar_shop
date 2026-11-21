@@ -1,0 +1,49 @@
+<?php
+$title=$product['name'];$price=$product['price_ngn']??null;$detailProduct=$product;
+$summary=trim((string)($product['summary']??''));if(mb_strlen($summary)>190)$summary=mb_substr($summary,0,187).'…';
+$imageUrl=(string)($product['image_url']??'');$imageIsPlaceholder=$imageUrl===''||str_contains($imageUrl,'placehold.co');if($imageIsPlaceholder)$imageUrl=url('/assets/image6-cop-DmjOFYnP.jpeg');
+$features=array_filter(['Inverter model'=>$product['inverter_model']??null,'Solar array'=>$product['specifications']['solar_panels']??null,'Battery'=>$product['specifications']['battery']??null,'Monitoring'=>$product['monitoring']??null,'Generator input'=>$product['generator_support']??null,'Parallel expansion'=>$product['parallel_expansion']??null]);
+?>
+<main class="product-detail-page">
+ <div class="product-detail-breadcrumb"><a href="<?= e(url('/shop')) ?>">Shop</a><span aria-hidden="true">/</span><span><?= e($product['tier']) ?></span><span aria-hidden="true">/</span><span><?= e($product['brand']) ?></span></div>
+ <section class="product-detail-hero">
+  <div class="product-gallery"><div class="product-gallery-main"><img src="<?= e($imageUrl) ?>" alt="<?= $imageIsPlaceholder?'Solar panels installed across a residential property':e($product['name']) ?>" width="600" height="450" loading="eager"></div><p class="image-caption"><?= $imageIsPlaceholder?'Solar installation reference; see specifications for included equipment.':'Product image' ?></p></div>
+  <div class="product-purchase-panel"><div class="product-brand-line"><span class="product-tier-mark"><?= e($product['tier']) ?></span><span><?= e($product['brand']) ?> solar system</span></div><h1><?= e($product['name']) ?></h1><p class="product-capacity-line"><?= e($product['capacity_value']) ?> <?= e($product['capacity_unit']) ?> system</p>
+   <p class="product-detail-summary"><?= e($summary) ?></p>
+   <div class="detail-price-panel"><span>PACKAGE PRICE</span><strong><?= $price===null?'Price on request':'₦'.number_format((int)$price) ?></strong></div>
+   <div class="product-detail-actions">
+    <a class="button button-yellow product-quote-action" href="<?= e(url('/inquiry?product=' . rawurlencode($product['slug'] ?? $product['id']))) ?>" data-quote-trigger data-quote-product="<?= e($product['slug'] ?? $product['id']) ?>" data-quote-endpoint="<?= e(url('/quote/whatsapp')) ?>" data-product-name="<?= e($product['name']) ?>" data-product-brand="<?= e($product['brand']) ?>" data-product-capacity="<?= e($product['capacity_value'] . ' ' . $product['capacity_unit']) ?>" data-product-price="<?= e($price === null ? 'Price on request' : '₦' . number_format((int) $price)) ?>" data-product-image="<?= e($imageUrl) ?>">Request a Quote</a>
+    <a class="button button-outline-dark product-advisor-action" href="<?= e(url('/inquiry?product=' . rawurlencode($product['slug'] ?? $product['id']))) ?>">Talk to a Solar Advisor</a>
+   </div>
+   <?php if(($product['availability_status']??null)===null): ?><p class="availability-note">Availability is confirmed by NaijaSolarShop after your enquiry.</p><?php endif; ?>
+  </div>
+ </section>
+ <nav class="detail-section-nav" aria-label="Product information"><a href="#highlights">Highlights</a><?php foreach(['included'=>'Included','powers'=>'Supported loads','requirements'=>'Site requirements','limitations'=>'Important notes'] as $key=>$label)if(!empty($product[$key])): ?><a href="#section-<?= e($key) ?>"><?= e($label) ?></a><?php endif; ?><a href="#customer-reviews">Customer reviews<?= !empty($productReviews['count']) ? ' (' . (int) $productReviews['count'] . ')' : '' ?></a></nav>
+ <section class="detail-highlights" id="highlights"><div class="detail-section-heading"><span class="eyebrow green">AT A GLANCE</span><h2>Designed around your energy needs</h2></div><div class="detail-feature-grid"><article><span>CAPACITY</span><strong><?= e($product['capacity_value']) ?> <?= e($product['capacity_unit']) ?></strong></article><?php foreach($features as $label=>$value): ?><article><span><?= e($label) ?></span><strong><?= e($value) ?></strong></article><?php endforeach; ?></div></section>
+ <section class="detail-overview"><div><span class="eyebrow green">OVERVIEW</span><h2>Reliable power, thoughtfully configured.</h2></div><p><?= e($product['description']??$product['summary']??'') ?></p></section>
+ <?php if(!empty($product['specifications'])): ?><section class="detail-specifications"><div class="detail-section-heading"><span class="eyebrow green">TECHNICAL INFORMATION</span><h2>System specifications</h2></div><dl class="detail-spec-grid"><?php foreach($product['specifications'] as $key=>$value): if(!empty($value)): ?><div><dt><?= e(ucwords(str_replace('_',' ',$key))) ?></dt><dd><?= e($value) ?></dd></div><?php endif; endforeach; ?></dl></section><?php endif; ?>
+ <?php foreach(['included'=>'What’s included','powers'=>'Supported loads','requirements'=>'Installation & site requirements','limitations'=>'Important notes'] as $key=>$heading): if(!empty($product[$key])): ?><section class="detail-list-section" id="section-<?= e($key) ?>"><div class="detail-section-heading"><span class="eyebrow green">PACKAGE DETAILS</span><h2><?= e($heading) ?></h2></div><ul class="detail-item-list"><?php foreach($product[$key] as $item): ?><li><span aria-hidden="true">✓</span><?= e($item) ?></li><?php endforeach; ?></ul></section><?php endif; endforeach; ?>
+ <section class="product-reviews" id="customer-reviews" aria-labelledby="product-reviews-title">
+  <div class="product-reviews-heading"><div><span class="eyebrow green">VERIFIED CUSTOMER FEEDBACK</span><h2 id="product-reviews-title">Experiences with this system</h2><p>Only reviews verified by our team and approved for publication appear here.</p></div>
+   <?php if (($productReviews['count'] ?? 0) > 0): ?><?php $summaryStars = (int) round((float) $productReviews['average']); ?><div class="product-review-summary" aria-label="Product rating summary"><strong><?= e(number_format((float) $productReviews['average'], 1)) ?></strong><span class="product-review-out-of">/5</span><span class="product-review-stars" role="img" aria-label="Average rating <?= e(number_format((float) $productReviews['average'], 1)) ?> out of 5 stars"><?= str_repeat('★', $summaryStars) ?><span aria-hidden="true"><?= str_repeat('☆', 5 - $summaryStars) ?></span></span><small>Based on <?= (int) $productReviews['count'] ?> verified <?= (int) $productReviews['count'] === 1 ? 'review' : 'reviews' ?></small></div><?php endif; ?>
+  </div>
+  <?php if (empty($productReviews['items'])): ?>
+   <div class="product-reviews-empty"><p>No verified customer reviews for this system yet. Feedback appears here after it has been verified and approved.</p><a href="<?= e(url('/reviews/new?product=' . rawurlencode((string) $product['id']))) ?>">Share your experience <span aria-hidden="true">→</span></a></div>
+  <?php else: ?>
+   <div class="product-review-list">
+    <?php foreach ($productReviews['items'] as $review): ?>
+     <article class="product-review-card">
+      <div class="product-review-card-top"><span class="product-review-stars" role="img" aria-label="Rated <?= (int) $review['rating'] ?> out of 5 stars"><?= str_repeat('★', (int) $review['rating']) ?><span aria-hidden="true"><?= str_repeat('☆', 5 - (int) $review['rating']) ?></span></span><time datetime="<?= e(date(DATE_ATOM, strtotime((string) $review['created_at']))) ?>"><?= e(date('M j, Y', strtotime((string) $review['created_at']))) ?></time></div>
+      <?php if (!empty($review['title'])): ?><h3><?= e($review['title']) ?></h3><?php endif; ?>
+      <blockquote><?= nl2br(e($review['comment'])) ?></blockquote>
+      <div class="product-review-author"><strong><?= e($review['customer_name']) ?></strong><span>Verified customer</span></div>
+     </article>
+    <?php endforeach; ?>
+   </div>
+   <?php if ($productReviews['count'] > count($productReviews['items'])): ?><p class="product-reviews-count-note">Showing the latest <?= count($productReviews['items']) ?> of <?= (int) $productReviews['count'] ?> verified reviews.</p><?php endif; ?>
+   <a class="product-review-share" href="<?= e(url('/reviews/new?product=' . rawurlencode((string) $product['id']))) ?>">Share your experience with this system <span aria-hidden="true">→</span></a>
+  <?php endif; ?>
+ </section>
+ <?php if(!empty($relatedProducts)): ?><section class="related-products"><div class="detail-section-heading"><span class="eyebrow green">MORE FROM <?= e(strtoupper($product['brand'])) ?></span><h2>Compare similar systems</h2></div><div class="product-grid"><?php foreach($relatedProducts as $relatedProduct): $product=$relatedProduct; require BASE_PATH.'/resources/views/partials/product-card.php'; endforeach; $product=$detailProduct; ?></div></section><?php endif; ?>
+ <div class="mobile-purchase-bar"><div><span><?= e($product['capacity_value']) ?> <?= e($product['capacity_unit']) ?></span><strong><?= $price===null?'Price on request':'₦'.number_format((int)$price) ?></strong></div><div class="mobile-purchase-actions"><a class="button button-yellow product-quote-action" href="<?= e(url('/inquiry?product=' . rawurlencode($product['slug'] ?? $product['id']))) ?>" data-quote-trigger data-quote-product="<?= e($product['slug'] ?? $product['id']) ?>" data-quote-endpoint="<?= e(url('/quote/whatsapp')) ?>" data-product-name="<?= e($product['name']) ?>" data-product-brand="<?= e($product['brand']) ?>" data-product-capacity="<?= e($product['capacity_value'] . ' ' . $product['capacity_unit']) ?>" data-product-price="<?= e($price === null ? 'Price on request' : '₦' . number_format((int) $price)) ?>" data-product-image="<?= e($imageUrl) ?>">Request a Quote</a><a class="button button-outline-dark product-advisor-action" href="<?= e(url('/inquiry?product=' . rawurlencode($product['slug'] ?? $product['id']))) ?>">Talk to an Advisor</a></div></div>
+</main>

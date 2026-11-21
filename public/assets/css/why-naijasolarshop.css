@@ -1,0 +1,33 @@
+.why-section{padding:92px 28px;background:#f5f7f3;color:var(--ink)}
+.why-section-shell{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(42px,7vw,94px);max-width:1200px;margin:0 auto;align-items:stretch}
+.why-lead{display:grid;align-content:start;gap:14px;min-width:0}
+.why-homeowner-visual{aspect-ratio:1.38;margin:0;overflow:hidden;border-radius:18px;background:#e4e9e2}
+.why-homeowner-visual img{display:block;width:100%;height:100%;object-fit:cover;object-position:38% 20%}
+.why-intro{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:100%;padding:clamp(30px,4vw,54px);overflow:hidden;border-radius:18px;background:#1f2a38;color:#fff}
+.why-intro::after{position:absolute;right:-82px;bottom:-120px;width:260px;height:260px;border:1px solid rgba(250,214,37,.2);border-radius:50%;content:"";pointer-events:none}
+.why-eyebrow{display:inline-flex;align-items:center;gap:9px;color:var(--yellow)}
+.why-eyebrow>span{width:7px;height:7px;border-radius:50%;background:var(--yellow)}
+.why-intro h2{max-width:470px;margin:25px 0 15px;font-size:clamp(34px,4.2vw,52px);font-weight:740;line-height:1.04;letter-spacing:-.055em}
+.why-intro>p{max-width:430px;margin:0;color:#d7dde0;font-size:15px;line-height:1.7}
+.why-actions{display:flex;flex-wrap:wrap;align-items:center;gap:18px;margin-top:26px}
+.why-actions .button{min-height:48px;border-radius:9px;padding:0 17px;font-size:13px}
+.why-actions .button span{font-size:16px}
+.why-secondary-link{color:#fff;font-size:12px;font-weight:680;text-underline-offset:4px}
+.why-secondary-link:hover{text-decoration:underline}
+.why-brands{position:relative;z-index:1;width:100%;margin-top:auto;padding-top:38px}
+.why-brands-label{display:block;margin-bottom:12px;color:#aeb8bd;font-size:9px;font-weight:800;letter-spacing:.14em}
+.why-brand-logos{display:flex;flex-wrap:wrap;align-items:center;gap:17px}
+.why-brand-wordmark{color:#fff;font-size:17px;font-weight:750;letter-spacing:-.04em;opacity:.94}
+.why-details{padding:20px 0;align-self:center}
+.why-details-heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:10px}
+.why-details-heading .eyebrow{flex:none;color:#087a58}
+.why-details-heading p{max-width:260px;margin:0;color:#6c7770;font-size:12px;line-height:1.5;text-align:right}
+.why-reasons{margin:0;padding:0;list-style:none;border-top:1px solid #dce3dc}
+.why-reasons li{display:grid;grid-template-columns:42px minmax(0,1fr);gap:14px;padding:19px 4px;border-bottom:1px solid #dce3dc}
+.why-number{padding-top:3px;color:#0a9868;font-size:11px;font-weight:800;letter-spacing:.04em}
+.why-reasons h3{margin:0 0 5px;color:#1f2a38;font-size:16px;font-weight:720;letter-spacing:-.025em}
+.why-reasons p{max-width:540px;margin:0;color:#647068;font-size:13px;line-height:1.58}
+@media(max-width:900px){.why-section{padding:72px 28px}.why-section-shell{grid-template-columns:1fr;gap:32px}.why-homeowner-visual{aspect-ratio:1.65}.why-homeowner-visual img{object-position:38% 19%}.why-intro{min-height:0;padding:36px}.why-intro h2{max-width:600px}.why-intro>p{max-width:610px}.why-brands{margin-top:34px;padding-top:0}.why-details{padding:0}}
+@media(max-width:560px){.why-section{padding:54px 20px}.why-section-shell{gap:25px}.why-lead{gap:12px}.why-homeowner-visual{aspect-ratio:1.2;border-radius:14px}.why-homeowner-visual img{object-position:37% 18%}.why-intro{padding:28px 24px;border-radius:14px}.why-intro h2{margin:19px 0 12px;font-size:36px}.why-intro>p{font-size:14px}.why-actions{align-items:stretch;flex-direction:column;gap:14px;width:100%;margin-top:23px}.why-actions .button{width:100%;min-height:48px}.why-secondary-link{padding:5px 0;text-align:center}.why-brands{margin-top:30px}.why-brand-logos{gap:15px}.why-details-heading{display:block;margin-bottom:15px}.why-details-heading p{margin-top:7px;text-align:left}.why-reasons li{grid-template-columns:30px minmax(0,1fr);gap:10px;padding:16px 0}.why-reasons h3{font-size:15px}.why-reasons p{font-size:12px}}
+@media(max-width:360px){.why-section{padding-right:16px;padding-left:16px}.why-intro{padding:25px 20px}.why-intro h2{font-size:33px}.why-brand-logos{gap:12px}.why-brand-wordmark{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.why-section *{scroll-behavior:auto;animation:none;transition:none}}

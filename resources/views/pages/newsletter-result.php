@@ -1,0 +1,1 @@
+<section class="section page-section newsletter-result"><span class="eyebrow green">NEWSLETTER</span><h1><?= e($heading) ?></h1><p class="lead"><?= e($message) ?></p><a class="button button-dark" href="<?= e(url('/')) ?>">Return to NaijaSolarShop</a></section>

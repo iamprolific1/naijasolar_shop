@@ -1,0 +1,2 @@
+<?php $title = 'Admin login'; ?>
+<section class="section page-section narrow"><span class="eyebrow green">ADMIN</span><h1>Admin Login</h1><p class="lead">Access the NaijaSolarShop admin panel.</p><div class="integration-card"><h2>Admin sign-in is not connected</h2><p>The production build shows Supabase authentication, but its database schema, authorization rules, and access configuration are not available. Admin sign-in remains disabled until the project team supplies the confirmed setup.</p></div></section>

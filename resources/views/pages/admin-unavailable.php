@@ -1,0 +1,2 @@
+<?php $title = 'Admin workspace'; ?>
+<section class="section page-section narrow"><span class="eyebrow green">ADMIN</span><h1>Admin workspace</h1><div class="integration-card"><h2>Dashboard data needs configuration</h2><p>The archive does not include the database schema, row-level security policies, or admin data queries, so order and product management are not connected.</p><a href="<?= e(url('/admin')) ?>" class="button button-dark">Go to admin login</a></div></section>

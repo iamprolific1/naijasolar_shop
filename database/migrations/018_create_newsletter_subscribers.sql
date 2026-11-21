@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+ id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+ email VARCHAR(254) NOT NULL,
+ email_normalized VARCHAR(254) NOT NULL,
+ status VARCHAR(32) NOT NULL DEFAULT 'pending_confirmation',
+ consent_at DATETIME NOT NULL,
+ consent_source VARCHAR(80) NOT NULL DEFAULT 'homepage_newsletter',
+ confirmation_token_hash CHAR(64) NULL,
+ confirmation_expires_at DATETIME NULL,
+ confirmed_at DATETIME NULL,
+ unsubscribe_token_hash CHAR(64) NOT NULL,
+ unsubscribed_at DATETIME NULL,
+ last_confirmation_sent_at DATETIME NULL,
+ created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+ updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+ UNIQUE KEY uq_newsletter_email_normalized (email_normalized),
+ UNIQUE KEY uq_newsletter_unsubscribe_token (unsubscribe_token_hash),
+ INDEX idx_newsletter_status_created (status, created_at),
+ CONSTRAINT chk_newsletter_status CHECK (status IN ('pending_confirmation','active','unsubscribed'))
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;

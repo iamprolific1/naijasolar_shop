@@ -1,0 +1,10 @@
+node_modules/
+dist/
+vendor/
+storage/logs/*
+storage/cache/*
+storage/uploads/*
+.env
+.env.*
+!.env.example
+npm-debug.log*

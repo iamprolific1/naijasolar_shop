@@ -1,0 +1,15 @@
+.quote-dialog{width:min(540px,calc(100% - 28px));max-height:min(92vh,760px);overflow:auto;padding:clamp(22px,5vw,34px);border:1px solid #e1e7e0;border-radius:20px;background:#fff;color:#1f2a38;box-shadow:0 24px 80px rgba(14,28,22,.24)}
+.quote-dialog::backdrop{background:rgba(18,30,26,.58);backdrop-filter:blur(2px)}
+.quote-dialog-header{display:flex;align-items:center;justify-content:space-between;gap:16px}.quote-dialog-header .eyebrow{margin:0}
+.quote-dialog-close{width:40px;height:40px;border:1px solid #e1e7e0;border-radius:50%;background:#fff;color:#34443a;font-size:26px;line-height:1}
+.quote-dialog h2{max-width:430px;margin:18px 0 9px;font-size:clamp(25px,5vw,32px);line-height:1.12;letter-spacing:-.045em}
+.quote-dialog>p:not(.quote-dialog-error){margin:0;color:#657169;font-size:14px;line-height:1.65}
+.quote-product-summary{display:flex;align-items:center;gap:15px;margin-top:22px;padding:13px;border:1px solid #e7ece6;border-radius:13px;background:#f8faf7}
+.quote-product-summary img{flex:none;width:112px;height:88px;object-fit:cover;border-radius:9px;background:#edf1ec}
+.quote-product-summary>div{display:grid;gap:4px;min-width:0}.quote-product-summary [data-quote-name]{color:#26372d;font-size:14px;line-height:1.35}.quote-product-summary span{color:#758077;font-size:12px}.quote-product-summary .quote-product-price{margin-top:4px;color:#123c2b;font-size:14px}
+.quote-dialog-error{margin:15px 0 0;padding:11px 13px;border:1px solid #edc7c0;border-radius:9px;background:#fff5f2;color:#8d3427;font-size:12px;line-height:1.5}
+.quote-dialog-fallback{display:inline-block;margin-top:12px;color:#087a58;font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.quote-dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:24px}.quote-dialog-actions .button{min-height:46px}.quote-dialog-actions button:disabled{opacity:.72;cursor:wait}
+.quote-dialog button:focus-visible,.quote-dialog a:focus-visible{outline:3px solid #0a9868;outline-offset:3px}
+@media(max-width:430px){.quote-dialog{padding:21px 17px;border-radius:16px}.quote-product-summary{gap:11px;padding:10px}.quote-product-summary img{width:86px;height:76px}.quote-dialog-actions{display:grid;grid-template-columns:1fr}.quote-dialog-actions .button{width:100%}}
+@media(prefers-reduced-motion:reduce){.quote-dialog *{scroll-behavior:auto}}

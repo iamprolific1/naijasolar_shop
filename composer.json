@@ -1,0 +1,14 @@
+{
+  "name": "naijasolarshop/app",
+  "description": "NaijaSolarShop native PHP MVC application",
+  "type": "project",
+  "require": {
+    "php": ">=8.3",
+    "ext-json": "*",
+    "ext-pdo": "*",
+    "ext-pdo_mysql": "*",
+    "phpmailer/phpmailer": "6.10"
+  },
+  "autoload": { "psr-4": { "NaijaSolarShop\\": "app/" } },
+  "config": { "sort-packages": true }
+}
