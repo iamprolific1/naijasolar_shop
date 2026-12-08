@@ -1,39 +1,87 @@
 # NaijaSolarShop
 
-NaijaSolarShop is being migrated from a recovered React/Vite storefront to a native PHP MVC application. The original source, build, and production reference remain in the repository for comparison.
+NaijaSolarShop is a solar product catalogue and enquiry platform associated with SolarCAD Technology Limited. Customers can explore solar packages from the ElitePower, PrimePower and CorePower ranges, compare specifications and contact the business about a system. The application focuses on discovery and enquiries; it does not currently take payments or place orders.
 
-## Requirements
+## What it does
 
-- PHP 8.3 or newer with PDO and the MySQL PDO driver enabled
-- Composer
-- Apache with `mod_rewrite` and `.htaccess` overrides enabled
-- MySQL 8 or compatible
+- Presents the storefront, product catalogue, product details and a solar system finder entry point.
+- Lets visitors search and filter products, review package specifications and submit product enquiries.
+- Provides WhatsApp enquiry links, customer reviews and newsletter subscription flows.
+- Provides an authenticated admin area for product management, enquiries, review moderation, newsletter subscriber export, WhatsApp settings and price visibility settings.
 
-## Local WAMP setup
+## Technology
 
-1. Point Apache at this project directory or open it under `http://localhost/naijasolarshop/`. The root `.htaccess` forwards requests to `public/index.php` and blocks internal source directories.
-2. Copy `.env.example` to `.env` and set `APP_URL` and database credentials. WAMP defaults to `root` with an empty password when values are omitted.
-3. Run `composer install` to generate the PSR-4 autoloader.
-4. Run `php database/setup.php` to create the configured database, apply the product schema, and safely seed/update the 30 product records.
-5. Open the project URL.
+The application uses PHP 8.3+, MySQL, PDO, Composer and PHPMailer. It is a custom object-oriented PHP MVC application with server-rendered views, a small in-project router and Apache rewrite rules. The frontend uses HTML, CSS and JavaScript; `package.json` also retains a Vite/React recovery toolchain, but the current PHP storefront is served by Apache.
 
-For a production-style virtual host, set the document root to `public/`. In that setup, set `APP_URL` to the site's public origin and ensure private project directories are outside the document root.
+## How a request is handled
 
-## Current implementation
+Apache routes requests to `public/index.php`, which loads `bootstrap/app.php`, helper functions and `routes/web.php`. The router matches the HTTP method and path, then dispatches to a controller. Controllers coordinate request handling and repositories/services; views render HTML. Models and repositories use the shared PDO connection in `app/Core/Database.php`. The migration runner applies schema changes when `database/setup.php` is run.
 
-- Native PHP 8.3 MVC entry point, router, view renderer, controller, and PDO connection factory.
-- Server-rendered storefront pages with the recovered styles and assets.
-- Database-backed 30-product catalogue with brand/tier mapping, product technical details, supplied prices, and source-document import data.
-- Session-backed cart with quantities, current server-side prices, CSRF-protected mutations, and clear handling for quote-priced products.
-- No payment submission, order creation, admin authentication, affiliate enrollment, or system sizing is connected. The required service contracts and backend data were absent from the recovered project.
-- `database/migrations/001_create_products.sql` defines the catalog table; `database/catalog.json` holds the extracted product information used by the repeatable seed process.
+Admin routes use session-based authentication, password hashes, login throttling and CSRF checks for state-changing requests. Configure a private `APP_KEY` before using admin sign-in.
 
-## Documentation
+## Project layout
 
-- [Migration audit and technical specification](docs/migration-audit.md)
-- [Route and feature inventory](docs/routes-and-features.md)
-- [Backend dependencies and open questions](docs/backend-dependencies.md)
+```text
+app/
+  Controllers/       Public and admin request handlers
+  Core/              Router, request/response, view, database and migrations
+  Helpers/           Shared view and request helpers
+  Models/            Catalog and database repositories
+  Services/          Authentication and enquiry/review/newsletter services
+bootstrap/            Environment loading and session/error setup
+bin/                  CLI utilities, including first-admin creation
+database/
+  migrations/         Ordered MySQL schema and data migrations
+  catalog.json        Catalogue data used by setup/seeding
+docs/                 Developer notes and audits
+public/
+  assets/             Public images and JavaScript
+  index.php           Apache front controller
+resources/
+  data/               Static content data
+  views/              Layouts, pages, partials and admin templates
+routes/web.php        Route definitions
+storage/              Runtime sessions, logs, cache and uploads
+config/               Application and database configuration
+.env.example          Local configuration template
+composer.json         PHP requirements and autoload configuration
+package.json          Retained frontend tooling configuration
+```
 
-## Legacy reference
+## Local setup
 
-The React/Vite recovery remains under `src/`, its original build is retained in `production-reference/dist/`, and the original archive remains `dist.zip`. The current Vite development scripts remain available for visual comparison; the PHP application is served through Apache.
+Requirements: PHP 8.3 or newer with `pdo_mysql` and `json`, Composer, MySQL, and Apache with `mod_rewrite` and `AllowOverride` enabled.
+
+1. Clone the repository and install PHP packages:
+
+   ```sh
+   composer install
+   ```
+
+2. Copy `.env.example` to `.env`. Set `APP_URL`, database connection values (`DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USERNAME`, `DB_PASSWORD`) and a unique random `APP_KEY` of at least 32 characters. The bootstrap reads these values from `.env`; do not commit that file. Configure SMTP values if newsletter email delivery is needed.
+
+3. Create a MySQL user/database with permissions to create the schema and tables, then run:
+
+   ```sh
+   php database/setup.php
+   ```
+
+   This script creates the configured database if needed, applies pending files in `database/migrations/`, and seeds the catalogue only when the products table is empty. Review the setup script and migrations before running against any database with existing data.
+
+4. Configure Apache to use the project root for local WAMP routing (the root `.htaccess` forwards requests to `public/index.php`) or use `public/` as the virtual host document root. Ensure rewrite rules and overrides are enabled.
+
+5. Start Apache and MySQL, then open the local URL matching `APP_URL` (the example value is `http://localhost/naijasolarshop`). Create the first admin from PowerShell with `bin/create-admin.ps1` or directly with `php bin/create-admin.php`; the scripts prompt for the password. Sign in at `/admin`.
+
+## Where to explore
+
+- `public/index.php`, `bootstrap/app.php`, and `routes/web.php` show request startup and routing.
+- `app/Core/` contains the MVC and database foundation.
+- `app/Controllers/` and `app/Services/` show customer and admin workflows.
+- `app/Models/` contains product and database access logic.
+- `resources/views/pages/`, `partials/`, and `admin/` contain the rendered UI.
+- `database/migrations/` and `database/setup.php` define schema setup and catalog initialization.
+- `docs/` contains route, dependency and review moderation notes; confirm their status before treating audit notes as current product behavior.
+
+## Configuration and status
+
+Keep `.env`, credentials, and production-specific values out of version control. Use separate credentials and a secure `APP_KEY` per environment, and set `SESSION_SECURE=true` when serving over HTTPS. A public checkout/payment flow is not implemented. The repository includes catalogue, enquiry, review, newsletter and admin workflows; configure local database and mail services to exercise them. No production credentials or hosted service access are provided here.

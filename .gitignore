@@ -1,11 +1,42 @@
-node_modules/
-dist/
-docs/
-vendor/
-storage/logs/*
-storage/cache/*
-storage/uploads/*
+# Dependencies
+/vendor/
+/node_modules/
+
+# Frontend build output
+/dist/
+
+# Environment secrets (keep the committed template)
 .env
 .env.*
 !.env.example
+
+# Runtime data and generated files
+/storage/sessions/*
+!/storage/sessions/.gitkeep
+/storage/logs/*
+!/storage/logs/.gitkeep
+/storage/cache/*
+!/storage/cache/.gitkeep
+/storage/uploads/*
+!/storage/uploads/.gitkeep
+*.log
+*.tmp
+*.temp
+*.bak
+*.backup
+
+# Local database exports
+*.sql.gz
+*.dump
+*.sqlite
+*.sqlite3
+
+# Local editor and operating-system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# npm diagnostic logs
 npm-debug.log*
