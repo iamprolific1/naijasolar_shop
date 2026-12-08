@@ -2,7 +2,7 @@
 $title = 'Talk to a solar expert';
 $old = is_array($inquiryOld ?? null) ? $inquiryOld : [];
 $errors = is_array($inquiryErrors ?? null) ? $inquiryErrors : [];
-$selectedImage = (string) ($selectedProduct['image_url'] ?? '');
+$selectedImage = !empty($selectedProduct) ? (series_image((string)($selectedProduct['tier'] ?? '')) ?? (string)($selectedProduct['image_url'] ?? '')) : '';
 if ($selectedImage === '' || str_contains($selectedImage, 'placehold.co')) $selectedImage = url('/assets/image6-cop-DmjOFYnP.jpeg');
 $propertyLabels = ['residential' => 'Residential', 'commercial' => 'Commercial'];
 ?>
@@ -26,7 +26,7 @@ $propertyLabels = ['residential' => 'Residential', 'commercial' => 'Commercial']
                 <?php if (!empty($selectedProduct)): ?>
                     <article class="inquiry-product-summary">
                         <img src="<?= e($selectedImage) ?>" alt="<?= e($selectedProduct['name']) ?> solar package" width="130" height="100">
-                        <div><span class="eyebrow green">PACKAGE YOU'RE ASKING ABOUT</span><h2><?= e($selectedProduct['name']) ?></h2><p><?= e($selectedProduct['brand']) ?> · <?= e($selectedProduct['capacity_value']) ?> <?= e($selectedProduct['capacity_unit']) ?></p><strong><?= $selectedProduct['price_ngn'] === null ? 'Price on request' : '₦' . number_format((int) $selectedProduct['price_ngn']) ?></strong></div>
+                        <div><span class="eyebrow green">PACKAGE YOU'RE ASKING ABOUT</span><h2><?= e($selectedProduct['name']) ?></h2><p><?= e($selectedProduct['brand']) ?> · <?= e(format_capacity($selectedProduct['capacity_value'])) ?> <?= e($selectedProduct['capacity_unit']) ?></p><?php if (!empty($showProductPrices)): ?><strong><?= $selectedProduct['price_ngn'] === null ? 'Price on request' : '₦' . number_format((int) $selectedProduct['price_ngn']) ?></strong><?php endif; ?></div>
                     </article>
                 <?php endif; ?>
 

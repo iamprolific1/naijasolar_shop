@@ -19,7 +19,11 @@
       name.textContent = trigger.dataset.productName || 'Solar package';
       brand.textContent = trigger.dataset.productBrand || '';
       capacity.textContent = trigger.dataset.productCapacity || '';
-      price.textContent = trigger.dataset.productPrice || 'Price on request';
+      const showPrice = trigger.dataset.productShowPrice === '1';
+      if (price) {
+        price.hidden = !showPrice;
+        price.textContent = showPrice ? (trigger.dataset.productPrice || 'Price on request') : '';
+      }
       image.src = trigger.dataset.productImage || '';
       image.alt = trigger.dataset.productName ? `${trigger.dataset.productName} solar package` : 'Selected solar package';
       error.hidden = true;
@@ -38,7 +42,7 @@
   continueButton.addEventListener('click', async () => {
     if (!selectedProduct || continueButton.disabled) return;
     const endpoint = document.querySelector('[data-quote-trigger]')?.dataset.quoteEndpoint;
-    if (!endpoint) return showError('We could not prepare the WhatsApp enquiry. Please try again or talk to a solar advisor.');
+    if (!endpoint) return showError('We could not prepare the WhatsApp enquiry. Please try again or contact an advisor.');
 
     continueButton.disabled = true;
     continueButton.setAttribute('aria-busy', 'true');
@@ -56,7 +60,7 @@
       fallback.hidden = false;
       window.location.assign(result.url);
     } catch (failure) {
-      showError(failure.message || 'We could not open WhatsApp. Please try again or talk to a solar advisor.');
+      showError(failure.message || 'We could not open WhatsApp. Please try again or contact an advisor.');
       continueButton.disabled = false;
       continueButton.textContent = 'Try WhatsApp again';
     } finally {

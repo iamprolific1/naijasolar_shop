@@ -22,11 +22,11 @@ $headerPhoneDisplay = strlen($headerPhoneDigits) === 13 && str_starts_with($head
                 'Shop' => '/shop',
                 'About' => '/about',
                 'FAQ' => '/faq',
-                'Contact' => '/contact',
+                'Enquiry' => '/inquiry',
             ];
-            $activePath = ($currentPath ?? '') === '/inquiry' ? '/contact' : ($currentPath ?? '');
+            $activePath = ($currentPath ?? '') === '/contact' ? '/inquiry' : ($currentPath ?? '');
             foreach ($links as $label => $path):
-                $active = $activePath === $path || ($path === '/contact' && $activePath === '/inquiry');
+                $active = $activePath === $path;
             ?>
                 <a href="<?= e(url($path)) ?>"<?= $active ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
             <?php endforeach; ?>

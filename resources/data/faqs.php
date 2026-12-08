@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 return [
-    ['How reliable are the solar packages?', 'We work with tier-one brands like Deye, Growatt, and Felicity to ensure stable output, durable components, and long-term performance.'],
+    ['How reliable are the solar packages?', 'Our ElitePower, PrimePower, and CorePower series use carefully specified components to support stable output, durable performance, and long-term value.'],
     ['Do you offer nationwide delivery and installation?', 'Yes. We deliver across all 36 states and coordinate certified installers for safe, compliant setup.'],
     ['Can I get a custom system if my needs are unique?', 'Absolutely. Our team can design a tailored system based on your load profile, space constraints, and budget goals.'],
     ['What payment options are available?', 'We accept bank transfers, debit cards, and flexible installment plans on select packages.'],

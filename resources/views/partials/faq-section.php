@@ -28,7 +28,7 @@
 
         <aside class="home-faq-help" aria-labelledby="home-faq-help-title">
             <div><span class="home-faq-help-kicker">PERSONALISED GUIDANCE</span><h3 id="home-faq-help-title">Still have questions about going solar?</h3><p>Every home and business has different energy needs. Talk to our team for guidance on choosing a system that works for you.</p></div>
-            <div class="home-faq-actions"><a class="button button-yellow" href="<?= e(url('/inquiry')) ?>">Talk to a Solar Advisor <span aria-hidden="true">→</span></a><a class="home-faq-shop-link" href="<?= e(url('/shop')) ?>">Explore Solar Packages <span aria-hidden="true">↗</span></a></div>
+            <div class="home-faq-actions"><a class="button button-yellow" href="<?= e(url('/inquiry')) ?>">Request customize design <span aria-hidden="true">→</span></a><a class="home-faq-shop-link" href="<?= e(url('/shop')) ?>">Explore Solar Packages <span aria-hidden="true">↗</span></a></div>
         </aside>
     </div>
 </section>

@@ -15,7 +15,7 @@
             </div>
         </div>
         <figure class="about-hero-visual">
-            <img src="<?= e(asset('FAQImage-BN3im1c3.jpg')) ?>" alt="Solar installation professional working beside a rooftop solar panel array" width="1365" height="1706" fetchpriority="high" decoding="async">
+            <img src="<?= e(asset('About-hero.png')) ?>" alt="Solar installation professional working beside a rooftop solar panel array" width="1365" height="1706" fetchpriority="high" decoding="async">
             <figcaption class="about-relationship-label"><span class="about-relationship-brands">SolarCAD Technology <span aria-hidden="true">×</span> NaijaSolarShop</span><span>SolarCAD engineers the systems. NaijaSolarShop delivers them with curated kits and transparent pricing.</span></figcaption>
         </figure>
     </div>

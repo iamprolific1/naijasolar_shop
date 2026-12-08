@@ -23,8 +23,12 @@ final class ReviewController extends Controller
     {
         $oldInput = is_array($_SESSION['_review_old'] ?? null) ? $_SESSION['_review_old'] : [];
         $requestedProduct = is_string($_GET['product'] ?? null) ? trim($_GET['product']) : '';
-        if (!array_key_exists('product_id', $oldInput) && $requestedProduct !== '' && $this->reviews->productId($requestedProduct) !== null) {
-            $oldInput['product_id'] = $requestedProduct;
+        if (isset($oldInput['product_id']) && is_string($oldInput['product_id'])) {
+            $oldInput['product_id'] = $this->reviews->productSlug($oldInput['product_id']) ?? $oldInput['product_id'];
+        }
+        $requestedProductSlug = $requestedProduct !== '' ? $this->reviews->productSlug($requestedProduct) : null;
+        if (!array_key_exists('product_id', $oldInput) && $requestedProductSlug !== null) {
+            $oldInput['product_id'] = $requestedProductSlug;
         }
         $data = [
             'title' => 'Share your experience',
@@ -45,7 +49,7 @@ final class ReviewController extends Controller
         $requestedRating = filter_var($_GET['rating'] ?? 0, FILTER_VALIDATE_INT);
         $rating = $requestedRating !== false && $requestedRating >= 1 && $requestedRating <= 5 ? (int) $requestedRating : 0;
         $requestedProduct = is_string($_GET['product'] ?? null) ? trim($_GET['product']) : '';
-        $productId = $requestedProduct !== '' && $this->reviews->productId($requestedProduct) !== null ? $requestedProduct : '';
+        $productId = $requestedProduct !== '' ? ($this->reviews->productId($requestedProduct) ?? '') : '';
         $this->view('pages/reviews', [
             'title' => 'Verified customer stories',
             'currentPath' => (new Request())->path(),

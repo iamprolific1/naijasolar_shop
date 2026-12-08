@@ -11,7 +11,7 @@
                 <div class="solar-package-tabs" role="tablist" aria-label="Solar package collections">
                     <?php $isFirstCollection = true; foreach ($packageCollections as $collectionId => $collection): ?>
                         <button class="solar-package-tab" id="package-tab-<?= e($collectionId) ?>" type="button" role="tab" aria-controls="package-panel-<?= e($collectionId) ?>" aria-selected="<?= $isFirstCollection ? 'true' : 'false' ?>" tabindex="<?= $isFirstCollection ? '0' : '-1' ?>">
-                            <span><?= e($collection['name']) ?></span><span class="solar-package-tab-count" aria-label="3 packages">03</span>
+                            <span><?= e($collection['name']) ?></span>
                         </button>
                     <?php $isFirstCollection = false; endforeach; ?>
                 </div>

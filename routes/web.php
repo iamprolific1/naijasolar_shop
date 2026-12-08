@@ -56,6 +56,7 @@ $router->get('/admin/reviews', [$adminReviews, 'index']);
 $router->get('/admin/activity', [$adminReviews, 'activity']);
 $router->get('/admin/settings', [$adminSettings, 'index']);
 $router->post('/admin/settings/whatsapp', [$adminSettings, 'saveWhatsApp']);
+$router->post('/admin/settings/prices', [$adminSettings, 'savePriceVisibility']);
 $router->get('/admin/inquiries', [$adminInquiries, 'index']);
 $router->post('/admin/inquiries/{id}/status', [$adminInquiries, 'updateStatus']);
 $router->get('/admin/newsletter/export', [$adminNewsletter, 'export']);

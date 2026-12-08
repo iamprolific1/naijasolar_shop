@@ -10,16 +10,24 @@ final class ReviewRepository
     public function productChoices(): array
     {
         return Database::connection()->query(
-            'SELECT id, name, brand, capacity_value, capacity_unit FROM products WHERE is_active = 1 ORDER BY capacity_value, brand'
+            'SELECT slug AS id, name, brand, capacity_value, capacity_unit FROM products WHERE is_active = 1 ORDER BY capacity_value, brand'
         )->fetchAll();
     }
 
     public function productId(string $candidate): ?string
     {
-        $statement = Database::connection()->prepare('SELECT id FROM products WHERE id = ? AND is_active = 1 LIMIT 1');
-        $statement->execute([$candidate]);
+        $statement = Database::connection()->prepare('SELECT id FROM products WHERE (id = ? OR slug = ?) AND is_active = 1 LIMIT 1');
+        $statement->execute([$candidate, $candidate]);
         $id = $statement->fetchColumn();
         return $id === false ? null : (string) $id;
+    }
+
+    public function productSlug(string $candidate): ?string
+    {
+        $statement = Database::connection()->prepare('SELECT slug FROM products WHERE (id = ? OR slug = ?) AND is_active = 1 LIMIT 1');
+        $statement->execute([$candidate, $candidate]);
+        $slug = $statement->fetchColumn();
+        return $slug === false ? null : (string) $slug;
     }
 
     public function create(array $review): int

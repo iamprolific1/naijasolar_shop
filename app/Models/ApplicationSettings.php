@@ -8,6 +8,12 @@ use NaijaSolarShop\Core\Database;
 final class ApplicationSettings
 {
     public const WHATSAPP_BUSINESS_NUMBER = 'whatsapp_business_number';
+    public const PRODUCT_PRICE_VISIBILITY = 'product_price_visibility';
+
+    public function productPricesVisible(): bool
+    {
+        return $this->get(self::PRODUCT_PRICE_VISIBILITY) !== '0';
+    }
 
     public function get(string $key): ?string
     {

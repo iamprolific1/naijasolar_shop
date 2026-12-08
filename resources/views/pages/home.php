@@ -11,18 +11,17 @@
                 <div class="hero-actions">
                     <a class="button button-yellow hero-primary" href="<?= e(url('/shop')) ?>">Shop Solar Packages <span
                             aria-hidden="true">→</span></a>
-                    <a class="hero-secondary" href="<?= e(url('/contact')) ?>">Talk to an advisor <span
-                            aria-hidden="true">↗</span></a>
+                    <a class="hero-secondary" href="<?= !empty($whatsappNumber) ? e('tel:+' . $whatsappNumber) : e(url('/inquiry')) ?>"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6.2 2.8h2.1l1.1 3.8-1.7 1.5a12 12 0 0 0 4.2 4.2l1.5-1.7 3.8 1.1v2.1a2 2 0 0 1-2.2 2A13.5 13.5 0 0 1 4.2 5a2 2 0 0 1 2-2.2Z"/></svg>Talk to an advisor</a>
                 </div>
                 <div class="hero-metrics" aria-label="NaijaSolarShop service metrics">
                     <div><strong>23+</strong><span>Systems delivered</span></div>
-                    <div><strong>4 days</strong><span>Average install</span></div>
+                    <div><strong>3 days</strong><span>Average install</span></div>
                     <div><strong>4.9/5</strong><span>Support rating</span></div>
                 </div>
             </div>
             <figure class="hero-visual">
-                <img src="<?= e(asset('image6-cop-DmjOFYnP.jpeg')) ?>"
-                    alt="Solar panels installed across a residential property" fetchpriority="high">
+                <img src="<?= e(asset('solar-homeowner-hero.webp')) ?>"
+                    alt="A Nigerian homeowner beside his solar-powered home and solar equipment" fetchpriority="high" width="1536" height="1024">
                 <figcaption><span class="hero-visual-mark" aria-hidden="true">↗</span><span>Designed around the way you
                         use power</span></figcaption>
             </figure>
@@ -56,8 +55,8 @@
                 <div>
                     <h2>Trusted brands</h2>
                     <p>Quality solar equipment from trusted brands and tier-1 partners.</p>
-                    <div class="hero-brand-list" aria-label="Deye, Growatt, Felicity, and other tier-1 partners">
-                        <span>Deye</span><span>Growatt</span><span>Felicity</span><span>Tier-1 partners</span></div>
+                    <div class="hero-brand-list" aria-label="ElitePower, PrimePower, CorePower, and other tier-1 partners">
+                        <span>ElitePower</span><span>PrimePower</span><span>CorePower</span><span>Tier-1 partners</span></div>
                 </div>
             </article>
         </div>

@@ -11,10 +11,13 @@ abstract class Controller
     protected function view(string $name, array $data = []): void
     {
         try {
-            $storedNumber = (new ApplicationSettings())->get(ApplicationSettings::WHATSAPP_BUSINESS_NUMBER) ?? '';
+            $settings = new ApplicationSettings();
+            $storedNumber = $settings->get(ApplicationSettings::WHATSAPP_BUSINESS_NUMBER) ?? '';
             $data['whatsappNumber'] = WhatsAppNumber::normalize($storedNumber);
+            $data['showProductPrices'] = $settings->productPricesVisible();
         } catch (\Throwable) {
             $data['whatsappNumber'] = null;
+            $data['showProductPrices'] = true;
         }
         echo View::render($name, $data);
     }

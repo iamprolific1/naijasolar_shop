@@ -2,6 +2,14 @@
 declare(strict_types=1);
 
 function e(mixed $value): string { return htmlspecialchars((string) $value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); }
+function format_capacity(mixed $value): string
+{
+    $formatted = trim((string) $value);
+    if (str_contains($formatted, '.')) {
+        $formatted = rtrim(rtrim($formatted, '0'), '.');
+    }
+    return $formatted;
+}
 function url(string $path = '/'): string
 {
     $base = rtrim((string) (require BASE_PATH . '/config/app.php')['url'], '/');
@@ -15,6 +23,12 @@ function url(string $path = '/'): string
     return $base . '/' . ltrim($path, '/');
 }
 function asset(string $path): string { return url('/assets/' . ltrim($path, '/')); }
+function series_image(string $series): ?string
+{
+    $images = ['elitepower' => 'elitepower-series.jpeg', 'primepower' => 'primepower-series.jpeg', 'corepower' => 'corepower-series.jpeg'];
+    $image = $images[strtolower(trim($series))] ?? null;
+    return $image === null ? null : asset($image);
+}
 function csrf_token(): string
 {
     if (empty($_SESSION['_csrf'])) $_SESSION['_csrf'] = bin2hex(random_bytes(32));

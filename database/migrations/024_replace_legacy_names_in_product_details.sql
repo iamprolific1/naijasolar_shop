@@ -1,0 +1,16 @@
+UPDATE products
+SET manufacturer_brand = brand,
+    name = CONCAT(brand, ' ', TRIM(TRAILING '.' FROM TRIM(TRAILING '0' FROM CAST(CAST(capacity_value AS DECIMAL(5,2)) AS CHAR))), 'k Solar System'),
+    slug = CONCAT(LOWER(brand), '-', REPLACE(TRIM(TRAILING '.' FROM TRIM(TRAILING '0' FROM CAST(CAST(capacity_value AS DECIMAL(5,2)) AS CHAR))), '.', '-'), '-kva'),
+    summary = CONCAT(brand, ' ', TRIM(TRAILING '.' FROM TRIM(TRAILING '0' FROM CAST(CAST(capacity_value AS DECIMAL(5,2)) AS CHAR))), ' kVA solar system.'),
+    description = REPLACE(REPLACE(REPLACE(description, 'Deye', 'ElitePower'), 'Growatt', 'PrimePower'), 'Felicity', 'CorePower'),
+    inverter_model = REPLACE(REPLACE(REPLACE(inverter_model, 'Deye', 'ElitePower'), 'Growatt', 'PrimePower'), 'Felicity', 'CorePower'),
+    specifications = CAST(REPLACE(REPLACE(REPLACE(CAST(specifications AS CHAR), 'Deye', 'ElitePower'), 'Growatt', 'PrimePower'), 'Felicity', 'CorePower') AS JSON),
+    included = CAST(REPLACE(REPLACE(REPLACE(CAST(included AS CHAR), 'Deye', 'ElitePower'), 'Growatt', 'PrimePower'), 'Felicity', 'CorePower') AS JSON),
+    powers = CAST(REPLACE(REPLACE(REPLACE(CAST(powers AS CHAR), 'Deye', 'ElitePower'), 'Growatt', 'PrimePower'), 'Felicity', 'CorePower') AS JSON),
+    requirements = CAST(REPLACE(REPLACE(REPLACE(CAST(requirements AS CHAR), 'Deye', 'ElitePower'), 'Growatt', 'PrimePower'), 'Felicity', 'CorePower') AS JSON),
+    limitations = CAST(REPLACE(REPLACE(REPLACE(CAST(limitations AS CHAR), 'Deye', 'ElitePower'), 'Growatt', 'PrimePower'), 'Felicity', 'CorePower') AS JSON),
+    pricing_sources = CAST(REPLACE(REPLACE(REPLACE(CAST(pricing_sources AS CHAR), 'Deye', 'ElitePower'), 'Growatt', 'PrimePower'), 'Felicity', 'CorePower') AS JSON),
+    monitoring = REPLACE(REPLACE(REPLACE(monitoring, 'Deye', 'ElitePower'), 'Growatt', 'PrimePower'), 'Felicity', 'CorePower'),
+    generator_support = REPLACE(REPLACE(REPLACE(generator_support, 'Deye', 'ElitePower'), 'Growatt', 'PrimePower'), 'Felicity', 'CorePower'),
+    parallel_expansion = REPLACE(REPLACE(REPLACE(parallel_expansion, 'Deye', 'ElitePower'), 'Growatt', 'PrimePower'), 'Felicity', 'CorePower');

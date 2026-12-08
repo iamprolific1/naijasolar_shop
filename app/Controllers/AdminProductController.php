@@ -10,7 +10,7 @@ use NaijaSolarShop\Models\ProductManagementRepository;
 
 final class AdminProductController extends Controller
 {
-    private const BRANDS = ['Deye' => 'Elite', 'Growatt' => 'Prime', 'Felicity' => 'Core'];
+    private const BRANDS = ['ElitePower' => 'ElitePower', 'PrimePower' => 'PrimePower', 'CorePower' => 'CorePower'];
     public function __construct(private readonly AdminAuthController $auth = new AdminAuthController(), private readonly ProductManagementRepository $products = new ProductManagementRepository()) {}
 
     public function index(): void

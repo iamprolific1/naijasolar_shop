@@ -49,7 +49,7 @@
     <p id="quote-dialog-description">You're about to continue your enquiry with our team on WhatsApp. We'll help you discuss your requirements, package configuration and any customisations you may need. WhatsApp will open with a draft for you to review and send; we will not send it on your behalf.</p>
     <article class="quote-product-summary" aria-label="Selected solar package">
         <img data-quote-image src="" alt="" width="112" height="88">
-        <div><strong data-quote-name></strong><span data-quote-brand></span><span data-quote-capacity></span><strong class="quote-product-price" data-quote-price></strong></div>
+        <div><strong data-quote-name></strong><span data-quote-brand></span><span data-quote-capacity></span><?php if (!empty($showProductPrices)): ?><strong class="quote-product-price" data-quote-price></strong><?php endif; ?></div>
     </article>
     <p class="quote-dialog-error" data-quote-error role="status" aria-live="polite" hidden></p>
     <a class="quote-dialog-fallback" data-quote-fallback href="#" target="_blank" rel="noopener noreferrer" hidden>If WhatsApp doesn't open, continue here</a>

@@ -28,17 +28,15 @@ final class StoreController extends Controller
     {
         $filters = [
             'q' => trim((string) ($_GET['q'] ?? '')),
-            'brand' => (string) ($_GET['brand'] ?? ''),
             'tier' => (string) ($_GET['tier'] ?? ''),
             'capacity' => (string) ($_GET['capacity'] ?? ''),
             'sort' => (string) ($_GET['sort'] ?? ''),
         ];
-        if (!in_array($filters['brand'], ['Deye','Growatt','Felicity'], true)) $filters['brand'] = '';
-        if (!in_array($filters['tier'], ['Elite','Prime','Core'], true)) $filters['tier'] = '';
+        if (!in_array($filters['tier'], ['ElitePower','PrimePower','CorePower'], true)) $filters['tier'] = '';
         if (!in_array($filters['sort'], ['','price_asc','price_desc'], true)) $filters['sort'] = '';
         $capacities = ProductCatalog::capacities();
         if (!in_array($filters['capacity'], $capacities, true)) $filters['capacity'] = '';
-        $catalog=ProductCatalog::paginate(['q'=>$filters['q'],'brand'=>$filters['brand'],'tier'=>$filters['tier'],'capacity'=>$filters['capacity'],'sort'=>$filters['sort']],max(1,(int)($_GET['page']??1)),12);
+        $catalog=ProductCatalog::paginate(['q'=>$filters['q'],'tier'=>$filters['tier'],'capacity'=>$filters['capacity'],'sort'=>$filters['sort']],max(1,(int)($_GET['page']??1)),12);
         $this->page('shop',['products'=>$catalog['products'],'filters'=>$filters,'capacities'=>$capacities,'totalProducts'=>$catalog['total'],'currentPage'=>$catalog['page'],'totalPages'=>$catalog['pages'],'perPage'=>$catalog['perPage']]);
     }
     public function product(string $id): void
@@ -62,7 +60,7 @@ final class StoreController extends Controller
             $_SESSION['_inquiry_request_token'] = bin2hex(random_bytes(32));
         }
         $this->page('contact', [
-            'title' => 'Talk to a solar expert',
+            'title' => 'Contact a solar advisor',
             'selectedProduct' => $selectedProduct,
             'productSelectionInvalid' => $productLookup !== '' && $selectedProduct === null,
             'inquiryStates' => InquirySubmissionService::STATES,

@@ -9,15 +9,15 @@
             <h2 id="why-heading">Solar decisions deserve better guidance.</h2>
             <p>We help you compare trusted equipment, understand what your home or business needs, and plan the next steps with confidence.</p>
             <div class="why-actions">
-                <a class="button button-yellow" href="<?= e(url('/contact')) ?>">Talk to a solar advisor <span aria-hidden="true">↗</span></a>
+                <a class="button button-yellow" href="<?= e(url('/contact')) ?>">Request customize design <span aria-hidden="true">↗</span></a>
                 <a class="why-secondary-link" href="<?= e(url('/shop')) ?>">Explore solar packages <span aria-hidden="true">→</span></a>
             </div>
             <div class="why-brands" aria-label="Brands in our product catalogue">
                 <span class="why-brands-label">IN OUR CATALOGUE</span>
                 <div class="why-brand-logos">
-                    <span class="why-brand-wordmark">Deye</span>
-                    <span class="why-brand-wordmark">Growatt</span>
-                    <span class="why-brand-wordmark">Felicity</span>
+                    <span class="why-brand-wordmark">ElitePower</span>
+                    <span class="why-brand-wordmark">PrimePower</span>
+                    <span class="why-brand-wordmark">CorePower</span>
                 </div>
             </div>
             </div>
@@ -31,7 +31,7 @@
             <ol class="why-reasons">
                 <li>
                     <span class="why-number" aria-hidden="true">01</span>
-                    <div><h3>Choose equipment you recognise</h3><p>Compare products from Deye, Growatt and Felicity, with the system details clearly laid out.</p></div>
+                    <div><h3>Choose a package series</h3><p>Compare ElitePower, PrimePower and CorePower packages, with system details clearly laid out.</p></div>
                 </li>
                 <li>
                     <span class="why-number" aria-hidden="true">02</span>
